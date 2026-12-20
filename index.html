@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым 2027 годом, любимая! ✨</title>
+    
+    <!-- Шрифты Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        night: '#0a1122',
+                        midnight: '#121d36',
+                        gold: '#e5c17b',
+                        'gold-light': '#f5e1b5',
+                        cream: '#faf6f0',
+                        burgundy: '#6e2130',
+                        'burgundy-light': '#8f3042',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые стили и фон */
+        body {
+            background: radial-gradient(circle at top center, #182747 0%, #0b1222 60%, #060a14 100%);
+            color: #faf6f0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Стеклянные карточки */
+        .glass-card {
+            background: rgba(20, 32, 58, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 193, 123, 0.22);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Бумажная открытка для письма */
+        .paper-card {
+            background: linear-gradient(145deg, #fdfaf4 0%, #f3e8d5 100%);
+            color: #2b1d1d;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55), 0 0 40px rgba(229, 193, 123, 0.22), inset 0 0 0 1px rgba(201, 157, 78, 0.35);
+            position: relative;
+        }
+        .paper-card::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(201, 157, 78, 0.45);
+            border-radius: 0.75rem;
+            pointer-events: none;
+            box-shadow: inset 0 0 20px rgba(229, 193, 123, 0.12);
+        }
+        .paper-card::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(110, 33, 48, 0.22);
+            border-radius: 0.75rem;
+            pointer-events: none;
+        }
+
+        /* Мерцающая гирлянда */
+        .garland {
+            display: flex;
+            justify-content: space-around;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 0 10px;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .bulb {
+            width: 10px;
+            height: 14px;
+            border-radius: 50% 50% 45% 45%;
+            background: #ffe09e;
+            box-shadow: 0 0 12px 4px rgba(255, 214, 120, 0.75);
+            position: relative;
+            animation: twinkle 2.4s infinite ease-in-out;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 2px;
+            width: 6px;
+            height: 5px;
+            background: #2c241b;
+            border-radius: 2px;
+        }
+        .bulb:nth-child(even) {
+            background: #ff9eb0;
+            box-shadow: 0 0 12px 4px rgba(255, 130, 155, 0.65);
+            animation-delay: 1.1s;
+        }
+        .bulb:nth-child(3n) {
+            background: #fff3d6;
+            box-shadow: 0 0 14px 5px rgba(255, 240, 200, 0.8);
+            animation-delay: 0.5s;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.88); }
+        }
+
+        /* Анимация появления при прокрутке */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Анимация подарочных коробок */
+        .gift-box {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .gift-lid {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+            transform-origin: top center;
+        }
+        .gift-box.opened .gift-lid {
+            transform: translateY(-48px) rotate(-14deg) scale(0.92);
+            opacity: 0;
+        }
+        .gift-message {
+            opacity: 0;
+            transform: translateY(12px) scale(0.95);
+            transition: all 0.5s ease 0.2s;
+            pointer-events: none;
+        }
+        .gift-box.opened .gift-message {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Холсты для снега и фейерверков */
+        #snow-canvas, #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #snow-canvas { z-index: 5; }
+        #fx-canvas { z-index: 40; }
+
+        /* Плавное свечение текста */
+        .gold-glow {
+            text-shadow: 0 0 24px rgba(229, 193, 123, 0.45);
+        }
+
+        /* Кнопки */
+        .btn-gold {
+            background: linear-gradient(135deg, #e5c17b 0%, #c99d4e 100%);
+            color: #0e1628;
+            box-shadow: 0 8px 25px rgba(229, 193, 123, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(229, 193, 123, 0.5);
+        }
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        /* Карточки планов на 2027 год */
+        .plan-card {
+            transition: all 0.3s ease;
+        }
+        .plan-card.checked {
+            border-color: rgba(229, 193, 123, 0.85);
+            background: linear-gradient(145deg, rgba(229, 193, 123, 0.16) 0%, rgba(20, 32, 58, 0.72) 100%);
+            box-shadow: 0 0 26px rgba(229, 193, 123, 0.24), 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .plan-check {
+            transition: all 0.25s ease;
+        }
+        .plan-card.checked .plan-check {
+            background: linear-gradient(135deg, #e5c17b 0%, #c99d4e 100%);
+            border-color: #e5c17b;
+            color: #0a1122;
+            box-shadow: 0 0 12px rgba(229, 193, 123, 0.6);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-night">
+
+    <!-- Канвас для падающего снега -->
+    <canvas id="snow-canvas"></canvas>
+    <!-- Канвас для салюта / конфетти -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Плавающая панель управления в углу экрана -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col sm:flex-row gap-2.5">
+        <button id="toggle-snow" class="glass-card px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-cream hover:border-gold transition flex items-center gap-2 cursor-pointer" title="Включить или выключить снег">
+            <span id="snow-icon">❄️</span>
+            <span id="snow-text">Снег: вкл</span>
+        </button>
+        <button id="btn-firework" class="btn-gold px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer" title="Запустить новогодний салют">
+            <span>🎆</span>
+            <span>Салют!</span>
+        </button>
+    </div>
+
+    <!-- 1. ПРИВЕТСТВЕННЫЙ ЭКРАН (HERO) -->
+    <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 py-20 overflow-hidden">
+        <!-- Мерцающая гирлянда -->
+        <div class="garland" aria-hidden="true">
+            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+            <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+            <div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div>
+        </div>
+
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <p class="uppercase tracking-[0.28em] text-gold-light text-xs sm:text-sm mb-4 opacity-90">
+                Волшебство начинается
+            </p>
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-semibold text-cream gold-glow leading-tight mb-6">
+                С Новым 2027 годом,<br>
+                <span class="italic text-gold">любимая!</span>
+            </h1>
+            <p class="text-cream/85 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-10 font-light">
+                Я собрал здесь частичку нашего тепла, самые дорогие воспоминания и несколько маленьких сюрпризов, чтобы этот праздник стал для тебя по-настоящему сказочным.
+            </p>
+            <a href="#countdown" class="btn-gold inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-base sm:text-lg">
+                <span>Открыть сюрприз</span>
+                <span class="text-xl">↓</span>
+            </a>
+        </div>
+
+        <!-- Декоративные звезды -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-gold/40 text-sm tracking-widest animate-pulse">
+            ✦ ✦ ✦
+        </div>
+    </header>
+
+    <main class="relative z-10 space-y-24 sm:space-y-32 pb-32 px-4 sm:px-6 max-w-6xl mx-auto">
+
+        <!-- 2. ОБРАТНЫЙ ОТСЧЕТ ДО 2027 ГОДА -->
+        <section id="countdown" class="reveal scroll-mt-24">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto">
+                <p class="text-gold uppercase tracking-[0.2em] text-xs sm:text-sm mb-2">До главной ночи года</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold mb-8">Обратный отсчёт до 2027</h2>
+
+                <div id="timer-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-2xl mx-auto">
+                    <div class="bg-night/60 border border-gold/25 rounded-2xl p-4 sm:p-6">
+                        <div id="days" class="font-serif text-4xl sm:text-6xl font-bold text-gold">00</div>
+                        <div class="text-xs sm:text-sm text-cream/70 uppercase tracking-wider mt-1">Дней</div>
+                    </div>
+                    <div class="bg-night/60 border border-gold/25 rounded-2xl p-4 sm:p-6">
+                        <div id="hours" class="font-serif text-4xl sm:text-6xl font-bold text-gold">00</div>
+                        <div class="text-xs sm:text-sm text-cream/70 uppercase tracking-wider mt-1">Часов</div>
+                    </div>
+                    <div class="bg-night/60 border border-gold/25 rounded-2xl p-4 sm:p-6">
+                        <div id="minutes" class="font-serif text-4xl sm:text-6xl font-bold text-gold">00</div>
+                        <div class="text-xs sm:text-sm text-cream/70 uppercase tracking-wider mt-1">Минут</div>
+                    </div>
+                    <div class="bg-night/60 border border-gold/25 rounded-2xl p-4 sm:p-6">
+                        <div id="seconds" class="font-serif text-4xl sm:text-6xl font-bold text-gold">00</div>
+                        <div class="text-xs sm:text-sm text-cream/70 uppercase tracking-wider mt-1">Секунд</div>
+                    </div>
+                </div>
+
+                <!-- Сообщение, которое появится 1 января 2027 -->
+                <div id="new-year-message" class="hidden mt-8 p-6 rounded-2xl bg-burgundy/40 border border-gold/40">
+                    <h3 class="font-serif text-3xl sm:text-4xl text-gold mb-2">С Новым 2027 годом! 🥂✨</h3>
+                    <p class="text-cream/90">Пусть этот год будет наполнен нашими общими победами, путешествиями и бесконечной нежностью!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. КАРТА ЖЕЛАНИЙ: НАШИ ПЛАНЫ НА 2027 ГОД -->
+        <section id="bucket-list" class="reveal">
+            <div class="text-center mb-10">
+                <p class="text-gold uppercase tracking-[0.2em] text-xs sm:text-sm mb-2">Карта желаний</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Наши планы на 2027 год</h2>
+                <p class="text-cream/70 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                    То, что мы обязательно сделаем вместе. Отмечай то, что тебе нравится!
+                </p>
+
+                <!-- Живой счётчик прогресса -->
+                <div class="inline-flex items-center gap-3 mt-6 px-5 py-2.5 rounded-full bg-night/60 border border-gold/30 text-sm text-cream/90">
+                    <span>Выбрано идей:</span>
+                    <span id="plans-counter" class="font-serif text-xl font-bold text-gold">0 из 8</span>
+                </div>
+            </div>
+
+            <!-- Сетка интерактивных карточек -->
+            <div id="plans-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Карточки добавляются автоматически через JavaScript -->
+            </div>
+
+            <!-- Форма добавления своего желания -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 mt-8 max-w-2xl mx-auto">
+                <p class="text-center text-sm text-gold-light mb-3 font-medium">✨ Есть своя мечта на 2027 год? Добавь её в наш список:</p>
+                <form id="add-plan-form" class="flex flex-col sm:flex-row gap-3">
+                    <input 
+                        id="custom-plan-input" 
+                        type="text" 
+                        maxlength="80"
+                        placeholder="Например: научиться танцевать под дождём..." 
+                        class="flex-1 bg-night/70 border border-gold/25 rounded-full px-5 py-3 text-sm text-cream placeholder:text-cream/40 focus:outline-none focus:border-gold transition"
+                    >
+                    <button type="submit" class="btn-gold px-6 py-3 rounded-full text-sm font-semibold whitespace-nowrap cursor-pointer">
+                        Добавить +
+                    </button>
+                </form>
+
+                <!-- Кнопки отправки и копирования списка желаний -->
+                <div class="flex flex-col sm:flex-row gap-3 mt-5 pt-5 border-t border-gold/15">
+                    <button id="btn-share-plans" type="button" class="btn-gold flex-1 px-6 py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                        <span>💌</span>
+                        <span>Отправить Балапанчику</span>
+                    </button>
+                    <button id="btn-copy-plans" type="button" class="glass-card flex-1 px-6 py-3 rounded-full text-sm font-medium text-cream hover:border-gold transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>📋</span>
+                        <span>Скопировать список</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Уведомление (Toast) для копирования и подсказок -->
+        <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 glass-card px-6 py-3 rounded-full text-sm text-gold-light border-gold/50 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-3 text-center max-w-[90vw]">
+            Скопировано! Отправь список мне в чат ❤️
+        </div>
+
+        <!-- 4. ИНТЕРАКТИВНЫЕ ПОДАРКИ: ПОЖЕЛАНИЯ НА 2027 ГОД -->
+        <section id="wishes" class="reveal">
+            <div class="text-center mb-12">
+                <p class="text-gold uppercase tracking-[0.2em] text-xs sm:text-sm mb-2">Маленькие сюрпризы</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Мои пожелания на 2027 год</h2>
+                <p class="text-cream/70 mt-3 max-w-lg mx-auto text-sm sm:text-base">Нажми на каждую подарочную коробочку, чтобы раскрыть её ✨</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Подарок 1 -->
+                <div class="gift-box glass-card rounded-2xl p-6 min-h-[220px] flex flex-col items-center justify-center text-center relative" onclick="toggleGift(this)">
+                    <div class="gift-lid absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-burgundy to-[#4a1520] rounded-2xl border border-gold/40 p-6">
+                        <span class="text-5xl mb-3">🎁</span>
+                        <span class="font-serif text-xl text-gold-light">Подарок №1</span>
+                        <span class="text-xs text-cream/70 mt-1">Нажми, чтобы открыть</span>
+                    </div>
+                    <div class="gift-message">
+                        <div class="text-2xl mb-2">✨</div>
+                        <h3 class="font-serif text-xl text-gold mb-2">Исполнения мечт</h3>
+                        <p class="text-sm text-cream/85 leading-relaxed">Пусть в 2027 году сбудется всё, о чём ты мечтаешь перед сном. Я помогу каждой твоей мечте стать реальностью.</p>
+                    </div>
+                </div>
+
+                <!-- Подарок 2 -->
+                <div class="gift-box glass-card rounded-2xl p-6 min-h-[220px] flex flex-col items-center justify-center text-center relative" onclick="toggleGift(this)">
+                    <div class="gift-lid absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#233a5e] to-[#132036] rounded-2xl border border-gold/40 p-6">
+                        <span class="text-5xl mb-3">🎀</span>
+                        <span class="font-serif text-xl text-gold-light">Подарок №2</span>
+                        <span class="text-xs text-cream/70 mt-1">Нажми, чтобы открыть</span>
+                    </div>
+                    <div class="gift-message">
+                        <div class="text-2xl mb-2">✈️</div>
+                        <h3 class="font-serif text-xl text-gold mb-2">Новых приключений</h3>
+                        <p class="text-sm text-cream/85 leading-relaxed">Желаю нам много новых мест, красивых рассветов, спонтанных поездок и сотен счастливых фотографий.</p>
+                    </div>
+                </div>
+
+                <!-- Подарок 3 -->
+                <div class="gift-box glass-card rounded-2xl p-6 min-h-[220px] flex flex-col items-center justify-center text-center relative" onclick="toggleGift(this)">
+                    <div class="gift-lid absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-burgundy to-[#4a1520] rounded-2xl border border-gold/40 p-6">
+                        <span class="text-5xl mb-3">🎁</span>
+                        <span class="font-serif text-xl text-gold-light">Подарок №3</span>
+                        <span class="text-xs text-cream/70 mt-1">Нажми, чтобы открыть</span>
+                    </div>
+                    <div class="gift-message">
+                        <div class="text-2xl mb-2">☀️</div>
+                        <h3 class="font-serif text-xl text-gold mb-2">Внутреннего тепла</h3>
+                        <p class="text-sm text-cream/85 leading-relaxed">Пусть каждый твой день будет лёгким, спокойным и наполненным улыбками, а я всегда буду твоей тихой гаванью.</p>
+                    </div>
+                </div>
+
+                <!-- Подарок 4 -->
+                <div class="gift-box glass-card rounded-2xl p-6 min-h-[220px] flex flex-col items-center justify-center text-center relative" onclick="toggleGift(this)">
+                    <div class="gift-lid absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#233a5e] to-[#132036] rounded-2xl border border-gold/40 p-6">
+                        <span class="text-5xl mb-3">💝</span>
+                        <span class="font-serif text-xl text-gold-light">Подарок №4</span>
+                        <span class="text-xs text-cream/70 mt-1">Нажми, чтобы открыть</span>
+                    </div>
+                    <div class="gift-message">
+                        <div class="text-2xl mb-2">🥂</div>
+                        <h3 class="font-serif text-xl text-gold mb-2">Бесконечной любви</h3>
+                        <p class="text-sm text-cream/85 leading-relaxed">Чтобы наши чувства с каждым днём становились только крепче, нежнее и глубже. Люблю тебя больше всего на свете!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ИНТЕРАКТИВНЫЙ ГЕНЕРАТОР КОМПЛИМЕНТОВ -->
+        <section id="compliments" class="reveal">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-3xl mx-auto border-gold/30">
+                <p class="text-gold uppercase tracking-[0.2em] text-xs sm:text-sm mb-2">Причины, почему я тебя люблю</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold mb-6">Включи немного магии</h2>
+                
+                <div class="min-h-[110px] flex items-center justify-center px-4 py-6 mb-6 rounded-2xl bg-night/50 border border-gold/15">
+                    <p id="compliment-text" class="font-serif italic text-2xl sm:text-3xl text-gold-light transition-opacity duration-300">
+                        «Нажми на кнопку ниже, чтобы прочитать, за что я тебя люблю...»
+                    </p>
+                </div>
+
+                <button id="btn-compliment" class="btn-gold px-8 py-4 rounded-full font-semibold text-base sm:text-lg inline-flex items-center gap-2 cursor-pointer">
+                    <span>Получить комплимент</span>
+                    <span>✨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. ФИНАЛЬНОЕ ЛЮБОВНОЕ ПИСЬМО -->
+        <section id="letter" class="reveal">
+            <div class="paper-card rounded-2xl p-8 sm:p-14 max-w-3xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="text-3xl text-burgundy">❦</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mt-2">Моей самой дорогой</h2>
+                    <div class="w-24 h-px bg-gradient-to-r from-transparent via-[#c99d4e] to-transparent mx-auto mt-4"></div>
+                </div>
+                
+                <div class="font-serif text-xl sm:text-2xl leading-relaxed space-y-5 text-[#332222]">
+                    <p>Ты стала для меня самым большим подарком этого года. Пусть нашим отношениям прошло ещё совсем мало времени, но чувство такое, будто я с тобой уже больше 3 лет. Ты стала для меня любовью всей моей жизни.</p>
+                    <p>Рядом с тобой мой мир кажется раем: время замирает, а все проблемы исчезают. Смотря в твои глаза, я понимаю, что хочу быть рядом с тобой сегодня, завтра и послезавтра. И даже если пройдут 5 или 10 лет — я хочу быть только с тобой до самой старости.</p>
+                    <p>Я бесконечно рад встречать новый 2027 год именно с тобой. Пусть он принесёт нам ещё больше тепла, нежности и счастливых моментов, которые мы будем вспоминать с улыбкой.</p>
+                    <p class="pt-4 text-right font-semibold text-burgundy">
+                        С любовью, твой <span class="italic border-b border-burgundy/40 px-2">Балапанчик</span> ❤️
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="relative z-10 text-center pb-20 sm:pb-12 px-4 text-cream/50 text-xs sm:text-sm">
+        Сделано с теплом и любовью специально для тебя • Новый год 2027 ✨
+    </footer>
+
+    <!-- СКРИПТЫ -->
+    <script>
+        // 1. Интерактивная карта желаний на 2027 год (автономно, с сохранением в localStorage)
+        const STORAGE_KEY = 'new_year_2027_plans_v1';
+        const defaultPlans = [
+            { emoji: "🌅", text: "Встретить рассвет вдвоём с горячим чаем", checked: false },
+            { emoji: "🎬", text: "Устроить уютный киномарафон с какао и пледом", checked: false },
+            { emoji: "🚗", text: "Сорваться в спонтанную поездку на выходные", checked: false },
+            { emoji: "🍝", text: "Приготовить вместе новое вкусное блюдо", checked: false },
+            { emoji: "⛸️", text: "Сходить на зимнюю ярмарку и каток", checked: false },
+            { emoji: "📸", text: "Сделать кучу тёплых фото на память", checked: false },
+            { emoji: "✨", text: "Смотреть на звёзды тёплой летней ночью", checked: false },
+            { emoji: "🧺", text: "Устроить красивый пикник на закате", checked: false }
+        ];
+
+        function loadPlans() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed;
+                    }
+                }
+            } catch (err) {
+                console.warn('Не удалось прочитать localStorage:', err);
+            }
+            return defaultPlans.map(p => ({ ...p }));
+        }
+
+        function savePlans() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+            } catch (err) {
+                console.warn('Не удалось сохранить в localStorage:', err);
+            }
+        }
+
+        const plans = loadPlans();
+        const plansGrid = document.getElementById('plans-grid');
+        const plansCounter = document.getElementById('plans-counter');
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.remove('opacity-0', '-translate-y-3', 'pointer-events-none');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function formatPlansText() {
+            const selected = plans.filter(p => p.checked);
+            if (selected.length === 0) {
+                return 'Балапанчик, я пока не выбрала планы на 2027 год, но очень хочу провести его с тобой! ❤️';
+            }
+            const lines = selected.map(p => `${p.emoji} ${p.text}`);
+            return `Мои планы с тобой на 2027 год ✨:\n\n${lines.join('\n')}\n\nЛюблю тебя! ❤️`;
+        }
+
+        function renderPlans() {
+            plansGrid.innerHTML = '';
+            plans.forEach((plan, index) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `plan-card glass-card rounded-2xl p-5 text-left flex flex-col justify-between gap-4 cursor-pointer min-h-[140px] ${plan.checked ? 'checked' : 'hover:border-gold/50'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 w-full">
+                        <span class="text-3xl leading-none">${plan.emoji}</span>
+                        <span class="plan-check w-7 h-7 rounded-full border border-gold/40 flex items-center justify-center text-sm font-bold shrink-0">
+                            ${plan.checked ? '✓' : ''}
+                        </span>
+                    </div>
+                    <p class="font-serif text-xl leading-snug text-cream">${plan.text}</p>
+                `;
+                card.addEventListener('click', () => {
+                    plans[index].checked = !plans[index].checked;
+                    savePlans();
+                    if (plans[index].checked) {
+                        const rect = card.getBoundingClientRect();
+                        launchFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+                    }
+                    renderPlans();
+                });
+                plansGrid.appendChild(card);
+            });
+            updatePlansCounter();
+        }
+
+        function updatePlansCounter() {
+            const doneCount = plans.filter(p => p.checked).length;
+            plansCounter.textContent = `${doneCount} из ${plans.length}`;
+        }
+
+        document.getElementById('add-plan-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('custom-plan-input');
+            const value = input.value.trim();
+            if (!value) return;
+
+            const safeText = value.replace(/[<>]/g, '');
+            plans.push({ emoji: "💫", text: safeText, checked: true });
+            savePlans();
+            input.value = '';
+            renderPlans();
+
+            const rect = e.currentTarget.getBoundingClientRect();
+            launchFirework(rect.left + rect.width / 2, rect.top, 28);
+        });
+
+        // Кнопка «Отправить Балапанчику»
+        document.getElementById('btn-share-plans').addEventListener('click', async () => {
+            const text = formatPlansText();
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Наши планы на 2027 год',
+                        text: text
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            const tgUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
+            window.open(tgUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        // Кнопка «Скопировать список»
+        document.getElementById('btn-copy-plans').addEventListener('click', () => {
+            const text = formatPlansText();
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Скопировано! Отправь список мне в чат ❤️');
+            } catch (err) {
+                showToast('Не удалось скопировать список');
+            }
+        });
+
+        renderPlans();
+
+        // 2. Таймер обратного отсчёта до 1 января 2027 года
+        const targetDate = new Date('January 1, 2027 00:00:00').getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('timer-grid').classList.add('hidden');
+                document.getElementById('new-year-message').classList.remove('hidden');
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // 3. Раскрытие подарочных коробок
+        function toggleGift(el) {
+            el.classList.toggle('opened');
+            if (el.classList.contains('opened')) {
+                const rect = el.getBoundingClientRect();
+                launchFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
+            }
+        }
+
+        // 4. Генератор комплиментов
+        const compliments = [
+            "Твоя улыбка способна согреть даже в самый холодный зимний вечер.",
+            "Я влюбляюсь в твою доброту и заботу снова и снова.",
+            "С тобой даже тишина кажется уютной и особенной.",
+            "Твои глаза сияют ярче любой новогодней гирлянды.",
+            "Ты умеешь превращать обычные дни в самые тёплые воспоминания.",
+            "Мне безумно нравится, как ты смеёшься — это мой любимый звук.",
+            "Ты — мой самый главный и дорогой подарок судьбы.",
+            "Я горжусь тобой и восхищаюсь тем, какая ты удивительная."
+        ];
+        let lastComplimentIndex = -1;
+
+        document.getElementById('btn-compliment').addEventListener('click', (e) => {
+            const textEl = document.getElementById('compliment-text');
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * compliments.length);
+            } while (idx === lastComplimentIndex && compliments.length > 1);
+            lastComplimentIndex = idx;
+
+            textEl.style.opacity = '0';
+            setTimeout(() => {
+                textEl.textContent = `«${compliments[idx]}»`;
+                textEl.style.opacity = '1';
+            }, 220);
+
+            const rect = e.currentTarget.getBoundingClientRect();
+            launchFirework(rect.left + rect.width / 2, rect.top - 40, 45);
+        });
+
+        // 5. Плавное появление блоков при прокрутке
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 6. Падающий снег на Canvas
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowEnabled = true;
+        let snowflakes = [];
+
+        function resizeCanvases() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            const count = Math.min(110, Math.floor(window.innerWidth / 12));
+            snowflakes = Array.from({ length: count }, () => ({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: Math.random() * 2.5 + 0.8,
+                speedY: Math.random() * 0.9 + 0.35,
+                speedX: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.6 + 0.25
+            }));
+        }
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            if (snowEnabled) {
+                snowflakes.forEach(f => {
+                    f.y += f.speedY;
+                    f.x += f.speedX;
+                    if (f.y > snowCanvas.height) {
+                        f.y = -5;
+                        f.x = Math.random() * snowCanvas.width;
+                    }
+                    if (f.x > snowCanvas.width) f.x = 0;
+                    if (f.x < 0) f.x = snowCanvas.width;
+
+                    snowCtx.beginPath();
+                    snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    snowCtx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
+                    snowCtx.fill();
+                });
+            }
+            requestAnimationFrame(animateSnow);
+        }
+
+        document.getElementById('toggle-snow').addEventListener('click', () => {
+            snowEnabled = !snowEnabled;
+            document.getElementById('snow-text').textContent = snowEnabled ? 'Снег: вкл' : 'Снег: выкл';
+            document.getElementById('snow-icon').textContent = snowEnabled ? '❄️' : '🌙';
+        });
+
+        // 7. Салют / Конфетти на Canvas
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let particles = [];
+        const colors = ['#e5c17b', '#fff3d6', '#ff9eb0', '#d4af37', '#faf6f0'];
+
+        function launchFirework(x, y, count = 55) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.5 + 1.5;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: Math.random() * 0.018 + 0.012,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 3 + 1.5
+                });
+            }
+        }
+
+        function animateFX() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05; // лёгкая гравитация
+                p.life -= p.decay;
+
+                fxCtx.globalAlpha = Math.max(0, p.life);
+                fxCtx.fillStyle = p.color;
+                fxCtx.beginPath();
+                fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fxCtx.fill();
+            });
+            fxCtx.globalAlpha = 1;
+            requestAnimationFrame(animateFX);
+        }
+
+        document.getElementById('btn-firework').addEventListener('click', () => {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    launchFirework(
+                        window.innerWidth * (0.2 + Math.random() * 0.6),
+                        window.innerHeight * (0.2 + Math.random() * 0.35),
+                        60
+                    );
+                }, i * 260);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            resizeCanvases();
+            createSnowflakes();
+        });
+
+        window.onload = function () {
+            resizeCanvases();
+            createSnowflakes();
+            animateSnow();
+            animateFX();
+        };
+    </script>
+</body>
+</html>
